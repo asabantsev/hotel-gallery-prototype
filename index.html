@@ -2,7 +2,7 @@
 <style>
 @font-face{font-family:ony;src:url(ONYOneBeta-Regular.otf)}@font-face{font-family:ony;src:url(ONYOneBeta-Medium.otf);font-weight:500}
 *{box-sizing:border-box}body{margin:0;padding:16px 2.6866vw;background:#929292;font:14px ony,Arial}main{max-width:1268px;margin:auto;background:white;border-radius:8px;overflow:auto;height:calc(100vh - 32px)}header{position:sticky;top:0;background:white;z-index:1}section{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;border-bottom:1px solid #eee}strong{font:500 22px ony}nav,aside,footer{display:flex;gap:8px;align-items:center}aside{justify-self:end;gap:20px}button,.cta,.close{font:inherit;border:0;background:#f3f3f3;color:#111;border-radius:8px;padding:0 12px;height:32px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}button{cursor:pointer}button:hover{background:#e7e7e7}nav{gap:26px}nav button{font:500 16px ony;padding:0 2px;background:white;height:64px;border-radius:0;color:#706e69;position:relative}nav button:hover{background:white;color:black}nav button[aria-pressed=true]{color:black}nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:#ff611d;border-radius:3px}footer small{font:inherit;color:#666}footer button[aria-pressed=true] small{color:white;opacity:.9}footer{position:relative}footer{padding:16px;overflow:auto}footer button[aria-pressed=true],.cta{background:#ff611d;color:white}.cta{font-weight:500}.close{font:24px Arial;color:#73716e;width:32px;justify-content:center;padding:0}article{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:0 16px 16px}figure{margin:0;aspect-ratio:1.4;border-radius:8px;background-size:571.18% auto;background-repeat:no-repeat}
-@media(max-width:950px){section{grid-template-columns:1fr auto;padding-top:12px}nav{grid-area:2/1/3/3}nav button{height:48px}article{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:950px){article{grid-template-columns:repeat(3,1fr)}}
 
 .mobile-action{display:none}
 @media(max-width:580px){
@@ -24,8 +24,7 @@
 }
 
 .mobile-action:has(nav){align-items:center;justify-content:space-between;gap:12px;padding-inline:12px;box-shadow:0 -1px 0 #e7e7e7}
-@media(min-width:951px){section{min-height:64px}}
-@media(min-width:581px) and (max-width:950px){section{row-gap:12px;padding-bottom:12px}}
+@media(min-width:581px){section{min-height:64px;column-gap:12px;grid-template-columns:minmax(0,1fr) auto 1fr}strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 nav.segmented{width:216px;max-width:250px;height:32px;gap:2px;background:#f3f3f3;padding:2px;border-radius:8px;justify-self:center}
 .mobile-action nav.segmented{flex:1;min-width:0;width:auto}
 nav.segmented button{flex:1;justify-content:center;height:28px;background:transparent;font-size:14px;border-radius:6px;padding:0 3px;color:#625f59}
@@ -38,7 +37,7 @@ nav.segmented button:after{display:none}
  .mobile-action nav + .cta{padding-inline:9px}
 }
 </style>
-<main><header><section><strong>Сочи Парк Отель</strong><nav aria-label="Источник"><button>От отеля</button><button>От гостей</button></nav><aside><span class="cta">Выбрать номер</span><span class="close">×</span></aside></section><footer></footer></header><article></article><div class="mobile-action"><span class="cta">Выбрать номер</span></div></main>
+<main><header><section><strong title="Сочи Парк Отель">Сочи Парк Отель</strong><nav aria-label="Источник"><button>От отеля</button><button>От гостей</button></nav><aside><span class="cta">Выбрать номер</span><span class="close">×</span></aside></section><footer></footer></header><article></article><div class="mobile-action"><span class="cta">Выбрать номер</span></div></main>
 <script>
 const groups=[{'Номера':[19],'Бассейн':[10,11,13],'Пляж':[0,2,3,4,12],'Территория':[5,6,7,8,9,14],'Рестораны':[15,16,17],'Развлечения':[18]},{'Бассейн':[3,7,8,9,11,12],'Пляж':[0],'Территория':[2,6,10,13,14,15,16,17,18,19],'Рестораны':[4],'Другое':[1,5]}];
 const q=s=>document.querySelector(s),tabs=[...document.querySelectorAll('nav button')];let source=0,filter='Все фото и видео';
