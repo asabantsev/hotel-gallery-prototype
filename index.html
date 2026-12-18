@@ -42,7 +42,7 @@ nav.segmented button:after{display:none}
 <script>
 const groups=[{'Номера':[19],'Бассейн':[10,11,13],'Пляж':[0,2,3,4,12],'Территория':[5,6,7,8,9,14],'Рестораны':[15,16,17],'Развлечения':[18]},{'Бассейн':[3,7,8,9,11,12],'Пляж':[0],'Территория':[2,6,10,13,14,15,16,17,18,19],'Рестораны':[4],'Другое':[1,5]}];
 const q=s=>document.querySelector(s),tabs=[...document.querySelectorAll('nav button')];let source=0,filter='Все фото и видео';
-const bottom=new URLSearchParams(location.search).get('panel')==='bottom';
+const bottom=new URLSearchParams(location.search).get('panel')!=='top';
 const mobile=matchMedia('(max-width:580px)');
 const switcher=q('nav');
 function layout(){
@@ -52,14 +52,19 @@ function layout(){
 }
 mobile.addEventListener('change',layout);layout();
 const all=groups.map(group=>Object.values(group).flat().sort((a,b)=>a-b));
+function centerCategory(){
+const rail=q('footer'),active=rail.querySelector('[aria-pressed=true]');
+if(!active)return;
+rail.scrollLeft=filter==='Все фото и видео'?0:active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+}
+new ResizeObserver(centerCategory).observe(q('footer'));
 function show(i,key){source=i;const group=groups[i];filter=group[key]?key:'Все фото и видео';tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));q('footer').replaceChildren();q('article').replaceChildren();q('main').scrollTop=0;q('article').scrollTop=0;
 for(const k of ['Все фото и видео',...Object.keys(group)]){const b=document.createElement('button');b.textContent=k;
 const count=document.createElement('small');
 count.textContent=(group[k]||all[i]).length;
 b.append(count);b.setAttribute('aria-pressed',k===filter);b.onclick=()=>show(i,k);q('footer').append(b)}
 
-const rail=q('footer'),active=rail.querySelector('[aria-pressed=true]');
-rail.scrollLeft=filter==='Все фото и видео'?0:active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+centerCategory();
 for(const n of group[filter]||all[i]){const f=document.createElement('figure');f.style.backgroundImage='url('+(i?'guests':'source')+'.png)';f.style.backgroundPosition=((52+n%5*250.4)/(1340-234.4)*100)+'% '+((144+Math.floor(n/5)*183.43)/(900-167.43)*100)+'%';q('article').append(f)}}
 tabs.forEach((b,j)=>b.onclick=()=>show(j,filter));show(location.hash==='#guests'?1:0,filter)
 </script></html>
