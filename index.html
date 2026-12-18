@@ -22,11 +22,31 @@
  .mobile-action{display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #0001}
  .mobile-action .cta{width:100%;height:44px;justify-content:center;font-size:16px}
 }
+
+.mobile-action:has(nav){align-items:center;justify-content:space-between;gap:12px;padding-inline:12px;box-shadow:0 -1px 0 #e7e7e7}
+.mobile-action nav{width:auto;flex:1;max-width:250px;gap:2px;background:#f3f3f3;padding:3px;border-radius:10px}
+.mobile-action nav button{flex:1 0 auto;height:34px;background:transparent;font-size:14px;border-radius:8px;gap:4px;padding:0 6px;color:#625f59}
+.mobile-action nav button[aria-pressed=true]{background:white;color:#111;box-shadow:0 1px 4px #0002}
+.mobile-action nav button:after{display:none}
+.mobile-action nav small{font-size:12px}
+.mobile-action nav + .cta{width:auto;height:32px;font-size:14px;flex:none}
+@media(max-width:365px){
+ .mobile-action:has(nav){gap:8px;padding-inline:8px}
+ .mobile-action nav small{display:none}
+ .mobile-action nav button{padding:0 3px}
+ .mobile-action nav + .cta{padding-inline:9px}
+}
 </style>
 <main><header><section><strong>Сочи Парк Отель</strong><nav aria-label="Источник"><button>От отеля</button><button>От гостей <small>57</small></button></nav><aside><span class="cta">Выбрать номер</span><span class="close">×</span></aside></section><footer></footer></header><article></article><div class="mobile-action"><span class="cta">Выбрать номер</span></div></main>
 <script>
 const groups=[{'Номера':[19],'Бассейн':[10,11,13],'Пляж':[0,2,3,4,12],'Территория':[5,6,7,8,9,14],'Рестораны':[15,16,17],'Развлечения':[18]},{'Бассейн':[3,7,8,9,11,12],'Пляж':[0],'Территория':[2,6,10,13,14,15,16,17,18,19],'Рестораны':[4],'Другое':[1,5]}];
 const q=s=>document.querySelector(s),tabs=[...document.querySelectorAll('nav button')];let source=0,filter='Все фото и видео';
+if(new URLSearchParams(location.search).get('panel')==='bottom'){
+ const mobile=matchMedia('(max-width:580px)');
+ const switcher=q('nav');
+ function layout(){if(mobile.matches)q('.mobile-action').prepend(switcher);else q('aside').before(switcher)}
+ mobile.addEventListener('change',layout);layout();
+}
 function show(i,key){source=i;const group=groups[i];filter=group[key]?key:'Все фото и видео';tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));q('footer').replaceChildren();q('article').replaceChildren();q('main').scrollTop=0;q('article').scrollTop=0;
 for(const k of ['Все фото и видео',...Object.keys(group)]){const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',k===filter);b.onclick=()=>show(i,k);q('footer').append(b)}
 
